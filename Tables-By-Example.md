@@ -16,18 +16,36 @@ The fastest way to a table is this:
 Table t = table($("c1","c2"), 
                 $("v1","v2"), 
                 $("v3","v4"), 
-                ...*more&..); 
+                ...); 
 ```
 
 and that's a `2xN` table. `$` makes arrays, the first one is of columns, the others are the rows.  
 
-The table is an `Iterable` of `Row`s:
+For readability, you can be more explicit:
+
+```
+Table t = cols("c1","c2")
+           .row("1","2")
+           .row("3","4")
+           ...end();
+```
+
+or anything in between:
+
+```
+Table t2 = table().with($("c1","c2"),$("1","2"),$("3","4"));
+Table t3 = table().cols("c1","c2")
+                  .rows($("1","2"),$("3","4"));
+```
+
+
+In all cases, tables are `Iterable`s of `Row`s:
 
 ```
 for (Row r : table) ...
 ```
 
-but also a `Stream` thereof:
+but also `Stream`s thereof:
 
 ```
 table.stream()...;
@@ -44,6 +62,8 @@ and parallelisation hints:
 ```
 table.parallelStream().forEach(r->..)
 ```
+
+### Rows
 
 Rows wrap `String` maps, you can get, set, remove, and check columns:
 
@@ -83,9 +103,11 @@ for (String val : row) ...
 or stream their values:
 
 ```
-r.forEach(v -> ...);
-...
 r.stream()....
 ```
 
-See [the API](src/main/java/api/tabular/Row.java).
+again, with shortcuts:
+
+```
+r.forEach(v -> ...);
+```
