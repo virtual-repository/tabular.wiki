@@ -1,59 +1,70 @@
 
-In `tabular`, tables come and leave memory as CSV data.  
+In `tabular`, tables come and leave memory in the form CSV-like data.  
 
-CSV is many things but "self-describing" is not one of them. There is no parsing or serialising some without *directives* that tell about the physical properties of the data: delimiters, quote characters, encodings, headers etc.
+CSV is many things but "self-describing" is not one of them. To read and write it, you must provide **directives** that describe the physical properties of the data: delimiters, quote characters, encodings, headers, etc. When reading, directives describe the data as it is. When writing, they describe how you want it. 
 
-Star-import `Tables` and build some, e.g.:
+Star-import `Tables` and build some directives, e.g.:
 
 ```
 Csv csv = csv();
 ``` 
 
-That gets you lots of defaults: commas as delimiter, the local default encoding, quotation marks, and the assumption that the data starts with a header of column names. Override as required:
+That gets you all the defaults directives: commas as delimiter, the local default encoding, quotation marks, and the assumption that the data starts with a header of column names. Override as required, e.g.:
 
 ```
 csv = csv().delimiter('\t`).encoding("UTF-16").hasHeader(false);
 ``` 
 
-then use the directives to make a table:
+You can the use directives to parse or write a table, as required.
+
+---
+
+Let's start with parsing:
 
 ```
-Table t = table().from(csv).in(...);
+Table t = csv....parse();
 ```
 
-what's missing about is the source. You have three options: 
+or, if you prefer a table-centric idiom:
 
-* an all-encompassing `InputStream` (note: you provide it, you close it);
-* a `Path` on the file system;
-* a in-memory `String` that for some (not so likely) reason you have at hand.
+```
+t = table().from(csv)...;
+```
+
+in either case, replace the suspension dots with the source. You have three options here: 
+
+* the data may be `in()` an `InputStream` (note: you provide it, you close it);
+* or `at()` a `Path` on the file system;
+* a `in()` an in-memory `String` that for some (not so likely) reason you already have at hand.
 
 e.g.:
 
 ```
-Table t = table().from(csv).at(Paths.get("src/test/resources/codes.txt"));
+t = csv.parse().at(Paths.get("src/test/resources/codes.txt"));
+t =  table().from(csv).in(..mynetworkstream..);
 ```
 
-At this point, you haven't parsed anything yet. What you have is a [streamed](Materialised-vs.-Streamed) `Table` which you can materialise or otherwise consume.
+Note that, at this point, you haven't parsed anything yet. What you have is a [streamed](Materialised-vs.-Streamed) table which you can materialise or directly consume otherwise.
 
 ---
 
-The other half of the story is about returning a table to CSV. And you need directives again, as the table may not originate  from CSV in the first place. Even if it did, you may want to serialise it differently.
+You also use directives to write out a table as CSV. You use directives again, as the table may not originate from CSV in the first place. Even if it did, you may want to serialise it differently.
 
-Configure as above, and then:
-
-```
-csv.serialise(table, ...);
-```
-
-what's missing there is the sink, and there you have these options:
-
-* an all-encompassing `OutputStream` c;
-* a `Path` on the file system.
-
-Alternatively, you pass nothing, serialisation in memory, and you get back an `InputStream`:
+Configure directives as above, and then:
 
 ```
-InputStream stream = csv.serialise(table);
+csv.serialise(table)...;
+```
+
+where you replace the suspension dots with a sinks. Your options are:
+
+* serialise `to()` an `OutputStream`;
+* serialise `at()` a `Path` on the file system.
+
+Alternatively, you can serialise in memory and get an `InputStream`:
+
+```
+InputStream stream = csv.convert(table);
 ```
 This may be useful if you have some generic reader downstream, such as a network-facing library. Note again: you consume the stream, you close it.
 
