@@ -14,8 +14,7 @@ The fastest way to a table is this:
 ```
 Table t = table($("c1","c2"), 
                 $("v1","v2"), 
-                $("v3","v4"), 
-                ...); 
+                $("v3","v4"), ... ); 
 ```
 
 and that's a `2xN` table. `$` makes arrays, the first one is of columns, the others are the rows.  
