@@ -33,7 +33,7 @@ e.g.:
 Table t = table().from(csv).at(Paths.get("src/test/resources/codes.txt"));
 ```
 
-At this point, you haven't parsed anything yet. What you have is a streamed `Table` which you can materialise or otherwise consume.
+At this point, you haven't parsed anything yet. What you have is a [streamed](Materialised-vs.-Streamed) `Table` which you can materialise or otherwise consume.
 
 ---
 
