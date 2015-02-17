@@ -1,5 +1,5 @@
 
-In `tabular`, come and leave memory as CSV data.  
+In `tabular`, tables come and leave memory as CSV data.  
 
 CSV is many things but "self-describing" is not one of them. There is no parsing or serialising some without *directives* that tell about the physical properties of the data: delimiters, quote characters, encodings, headers etc.
 
@@ -56,3 +56,33 @@ Alternatively, you pass nothing, serialisation in memory, and you get back an `I
 InputStream stream = csv.serialise(table);
 ```
 This may be useful if you have some generic reader downstream, such as a network-facing library. Note again: you consume the stream, you close it.
+
+---
+
+A couple of directives have a special role. You can set the number of rows to be parsed or serialised, e.g.:
+
+```
+ csv.rows(100);
+```
+ 
+See that as an optimisation that works *horizontally* on the data, e.g. if you're building a preview for your users.
+
+You can also limit the or control the columns that are parsed or serialised, e.g.:
+
+```
+ csv.columns().add("c1");
+```
+
+or with the shortcut:
+
+```
+ csv.with("c1");
+```
+
+
+During parsing, this directive supersedes any header that may be in the data: if there is one, it is discarded. Similarly, when serialising a table, this directive supersedes any column already set on the table.
+
+Note that: <p>
+
+* when parsing or serialising, rows are truncated to match the expected number of columns. 
+* when parsing or serialising, `this directive is always set to the columns that have been actually used in the process.
