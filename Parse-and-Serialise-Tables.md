@@ -23,7 +23,7 @@ Table t = table().from(csv).in(...);
 
 what's missing about is the source. You have three options: 
 
-* an all-encompassing `InputStream;
+* an all-encompassing `InputStream` (note: you provide it, you close it);
 * a `Path` on the file system;
 * a in-memory `String` that for some (not so likely) reason you have at hand.
 
@@ -34,3 +34,25 @@ Table t = table().from(csv).at(Paths.get("src/test/resources/codes.txt"));
 ```
 
 At this point, you haven't parsed anything yet. What you have is a streamed `Table` which you can materialise or otherwise consume.
+
+---
+
+The other half of the story is about returning a table to CSV. And you need directives again, as the table may not originate  from CSV in the first place. Even if it did, you may want to serialise it differently.
+
+Configure as above, and then:
+
+```
+csv.serialise(table, ...);
+```
+
+what's missing there is the sink, and there you have these options:
+
+* an all-encompassing `OutputStream` c;
+* a `Path` on the file system.
+
+Alternatively, you pass nothing, serialisation in memory, and you get back an `InputStream`:
+
+```
+InputStream stream = csv.serialise(table);
+```
+This may be useful if you have some generic reader downstream, such as a network-facing library. Note again: you consume the stream, you close it.
