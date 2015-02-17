@@ -7,7 +7,7 @@ First, star-import all the statics in `Tables`:
 import static api.tabular.Tables.*;
 ``` 
 
-**hint**: configure `eclipse` to do that () as soon as you import a single static member (`Ctrl`+`Shift`+`M`). See how to [here](http://piotrnowicki.com/2012/04/content-assist-with-static-imports-in-eclipse/).
+**hint**: configure `eclipse` to do that as soon as you import a single static member (`Ctrl`+`Shift`+`M`). See how to [here](http://piotrnowicki.com/2012/04/content-assist-with-static-imports-in-eclipse/).
 
 The fastest way to a table is this:
 
