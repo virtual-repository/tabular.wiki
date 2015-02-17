@@ -7,14 +7,12 @@ Star-import `Tables` and build some, e.g.:
 
 ```
 Csv csv = csv();
-
 ``` 
 
 That gets you lots of defaults: commas as delimiter, the local default encoding, quotation marks, and the assumption that the data starts with a header of column names. Override as required:
 
 ```
 csv = csv().delimiter('\t`).encoding("UTF-16").hasHeader(false);
-
 ``` 
 
 then use the directives to make a table:
