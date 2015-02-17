@@ -29,7 +29,7 @@ table.parallelStream().forEach(r->..)
 
 **note**: *streaming is for both [materialised and streamed](Materialised-vs.-Streamed) tables. It's the logical companion to streamed tables, and can get you quite far with little memory demands. It can work well with materialised tables too for its expressiveness and parallelisation support.*
 
-=== Transformations
+### Transformations
 
 Transforms are a convenience built on stream. If you have a function that maps rows onto rows, you can transform a table into one that of mapped rows, e.g.:
 
@@ -51,7 +51,7 @@ and here is how you can slice a table:
 ```
 Table slice = table.with(r->extract("col1","col2"));
 ```
-=== Helpers
+### Helpers
 
 Table processing follows often common patterns, and for some of these `tabular` cuts down the boilerplate.
 
