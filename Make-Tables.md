@@ -1,5 +1,5 @@
 
-Let's write some tables in Java, say as fixtures for tests.  
+Let's build some tables in Java, say as fixtures for tests.  
 
 First, star-import all the statics in `Tables`:
 
@@ -43,3 +43,4 @@ t = table().cols("c1","c2")
                  $("3","4")
                  ...);
 ```
+
