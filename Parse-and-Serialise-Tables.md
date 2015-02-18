@@ -41,7 +41,7 @@ t = table().from(csv).in(...string...);
 t = table().from(csv).at(Paths.get("src/test/resources/codes.txt"));
 ```
 
-At this point, you haven't parsed anything yet. What you have is a [streamed](Materialised-vs.-Streamed) table which you can materialise or directly consume otherwise.
+At this point, you haven't parsed anything yet. What you have is a [streamed](Materialised-or-Streamed%3F) table which you can materialise or directly consume otherwise.
 
 ### Write out
 
