@@ -43,4 +43,4 @@ t = table().cols("c1","c2")
                  ...);
 ```
 
-In all cases, you always get back [materialised tables](Materialised-vs.-Streamed).
+In all cases, you always get back [materialised tables](Materialised-or-Streamed%3F).
