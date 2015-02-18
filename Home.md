@@ -8,6 +8,9 @@
 
 `tabular`is a stream-based API, is built for fluency, and brings along only a tinsy parser.
 
+Where to?
 
-
-
+* get in the spirit by [making](Make-Tables) some tables;
+* then have a quick look inside[Table-Model] what you've made;
+* check how to [turn](Parse-and-Serialise-Tables) CSV into tables. 
+* finally, see how you can [process](Crunch-Tables) them.
