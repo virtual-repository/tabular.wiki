@@ -12,6 +12,6 @@ Where to?
 
 * get in the spirit by [making](Make-Tables) some tables
 * then have a quick look [inside](Table-Model) what you've made
-* learn about the different [types](Materialised-vs.-Streamed-Tables) of tables you can work with;
+* learn about the different [types](Materialised-or-Streamed%3F) of tables you can work with;
 * check how to [turn](Parse-and-Serialise-Tables) CSV into tables 
 * finally, see how you can [process](Crunch-Tables) them
