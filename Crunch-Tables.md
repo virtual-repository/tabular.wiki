@@ -51,6 +51,19 @@ and here is how you can slice a table:
 ```
 Table slice = table.with(r->extract("col1","col2"));
 ```
+
+or copy it:
+
+```
+Table clone = table.with(Row:new);
+```
+
+Copying is common enough to deserve dedicated support on all tables:
+
+```
+Table clone = table.copy();
+```
+
 ### Joins
 
 Table processing tends to follow common patterns, and `tabular` supports some of these as operations.
@@ -63,8 +76,10 @@ Start-import `TableOperations` and do:
 join(t1).with(t2).basedOn(match("code"));
 ``` 
 
-You have now mutated `t1` as intended, and if it was a streamed table before, now it is materialised.
-```
+You have now mutated `t1` as intended. Note that:
+
+* joins materialise tables, if they weren't before.
+* joins are destructive, if a join fails en-route, all the previous changes will not roll back. This is intentional, and it wastes memory in the positive case and everytime this 'transactional' behaviour is not required. If integrity is important to your case, copy the table before the join. 
 
 Matching columns do not need to have the same name (as most often they won't):
 
@@ -91,3 +106,19 @@ join(t1).with(t2).using((r1,r2)-> r1.add("newflag", r2.has("test"))).basedOn(...
 ```
 
 here we add a column "newflag" with a boolean value that depends on the existence of a certain column "test" in matching of `t2`.
+
+There's one important gotcha here:
+
+**note**: if you take control on how to process matching rows, then you're responsible for handling columns. 
+
+`tabular` can no longer assume that `t1` should have all the columns of `t2` because it does not know what you plan to do to rows. For example, here you just want to add a "new flag" column, and that's up to you, e.g.:
+
+```
+t1.columns().add("newflag");
+``
+
+How about rows that are not matched? What if we want to set "newflag" to `false` *precisely* on those that did not match? That's where `fallback()` kicks in:
+
+```
+join(t1).with(t2).fallbackWith(r-> r1.add("newflag", false).basedOn(...);
+```
