@@ -103,4 +103,4 @@ In all cases, and whether your read or write, note that:
 
 * `columns()` will always reflect the columns that `tabular` has actually used to read or write the data. If you hadn't specified before, you will find them there after. 
 
-One final comment. If you combine `rows()` and `columns()`, you read or write a "top-left" subset of the data. Sometimes this is all you need. Often tough, you need to skip rows and columns with more flexibility than that. In these cases, you can use [stream transforms](Crunch_Tables). When reading, this comes at no extra cost: tables are streamed anyway and transforms do not accumulate more data in memory than you need to.
+One final comment. If you combine `rows()` and `columns()`, you read or write a "top-left" subset of the data. Sometimes this is all you need. Often tough, you need to skip rows and columns with more flexibility than that. In these cases, you can use [stream transforms](Crunch-Tables). When reading, this comes at no extra cost: tables are streamed anyway and transforms do not accumulate more data in memory than you need to.
