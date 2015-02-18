@@ -102,7 +102,7 @@ join(t1).with(t2).using((r1,r2)->...).basedOn(...);
 You can do pretty much anything in there, for example remove or add selected columns from `t1`'s rows:
 
 ```
-join(t1).with(t2).using((r1,r2)-> r1.add("newflag", r2.has("test"))).basedOn(...);
+join(t1).with(t2).using((r1,r2)-> r1.set("newflag", r2.has("test"))).basedOn(...);
 ```
 
 here we add a column "newflag" with a boolean value that depends on the existence of a certain column "test" in matching of `t2`.
@@ -120,5 +120,5 @@ t1.columns().add("newflag");
 How about rows that are not matched? What if we want to set "newflag" to `false` *precisely* on those that did not match? That's where `fallback()` kicks in:
 
 ```
-join(t1).with(t2).fallbackWith(r-> r1.add("newflag", false).basedOn(...);
+join(t1).with(t2).fallbackWith(r-> r1.set("newflag", false).basedOn(...);
 ```
