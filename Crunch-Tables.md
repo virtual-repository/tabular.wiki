@@ -115,7 +115,7 @@ There's one important gotcha here:
 
 ```
 t1.columns().add("newflag");
-``
+```
 
 How about rows that are not matched? What if we want to set "newflag" to `false` *precisely* on those that did not match? That's where `fallback()` kicks in:
 
