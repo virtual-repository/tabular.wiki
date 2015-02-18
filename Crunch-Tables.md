@@ -27,7 +27,7 @@ and parallelisation hints:
 table.parallelStream().forEach(r->..)
 ```
 
-**note**: *streaming is for both [materialised and streamed](Materialised-vs.-Streamed) tables. It's the logical companion to streamed tables, and can get you quite far with little memory demands. It can work well with materialised tables too for its expressiveness and parallelisation support.*
+**note**: *streaming is for both [materialised and streamed](Materialised-or-Streamed?) tables. It's the logical companion to streamed tables, and can get you quite far with little memory demands. It can work well with materialised tables too for its expressiveness and parallelisation support.*
 
 ### Transformations
 
