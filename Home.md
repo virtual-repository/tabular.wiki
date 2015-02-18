@@ -11,6 +11,6 @@
 Where to?
 
 * get in the spirit by [making](Make-Tables) some tables;
-* then have a quick look inside[Table-Model] what you've made;
+* then have a quick look [inside][Table-Model] what you've made;
 * check how to [turn](Parse-and-Serialise-Tables) CSV into tables. 
 * finally, see how you can [process](Crunch-Tables) them.
