@@ -64,13 +64,24 @@ Copying is common enough to deserve dedicated support on all tables:
 Table clone = table.copy();
 ```
 
-### Joins
+### Indexing and Grouping
 
 Table processing tends to follow common patterns, and `tabular` supports some of these as operations.
 
-Take joining two tables, for example. You have two tables `t1` and `t2` and want to concatenate the rows of the first with those of the second which have the same values in one more given columns. For example, you want to chain a row of `t1` with a row of `t2` because they have the same value in, say, a column "code". 
+Take indexing, for example. You have a table and want to index its rows by the value of some of its columns. This then allows you to lookup rows quickly in the context of a broader task.
 
-Start-import `TableOperations` and do:
+```java
+Map<String,Row> codes = index(table).using("iso3");
+```
+
+
+
+
+### Joins
+
+Indexing and grouping are straightforward, joining is just a little bit more involved. You have two tables `t1` and `t2` and want to concatenate the rows of the first with those of the second which have the same values in one more given columns. For example, you want to chain a row of `t1` with a row of `t2` because they have the same value in, say, a column "code". 
+
+Here we go:
 
 ```
 join(t1).with(t2).basedOn(match("code"));
