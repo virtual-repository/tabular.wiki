@@ -5,13 +5,13 @@ CSV is many things but "self-describing" is not one of them. To read and write C
 
 Star-import `Tables` and build some directives, e.g.:
 
-```
+```java
 Csv csv = csv();
 ``` 
 
 That gets you all the defaults directives: commas as delimiter, the local default encoding, quotation marks, and the assumption that the data starts with a header of column names. Override as required, e.g.:
 
-```
+```java
 csv = csv().delimiter('\t`).encoding("UTF-16").hasHeader(false);
 ``` 
 
@@ -21,13 +21,13 @@ You can then use directives to parse or write a table, as required.
 
 Let's start with parsing:
 
-```
+```java
 Table t = csv.in(...stream...).parse();
 ```
 
 Here the source is an `InputStream`, as may come from the network, the classpath, etc. It could alo have been a place on the file system:
 
-```
+```java
 t = csv.at(Paths.get("src/test/resources/codes.txt")).parse();
 ```
 
@@ -35,7 +35,7 @@ or even a `String` that for some (not so likely) reason you already have at hand
 
 If you prefer to parse with a table-centric idiom, you can:
 
-```
+```java
 t = table().from(csv).in(...stream...);
 t = table().from(csv).in(...string...);
 t = table().from(csv).at(Paths.get("src/test/resources/codes.txt"));
@@ -49,19 +49,19 @@ You also use directives to write out CSV data. This is because the table may not
 
 Configure directives as above, and then:
 
-```
+```java
 csv.serialise(table).to(...stream...);
 ```
 
 Here the sink is an all-encompassing `OutputStream`, but could have been a (valid) path too:
 
-```
+```java
 csv.serialise(table).at(Paths.get("src/test/resources/codes.txt"));
 ```
 
 Alternatively, you can serialise in memory and get back an `InputStream` for some reader downstream (e.g. a network-facing library):
 
-```
+```java
 InputStream stream = csv.convert(table);
 ```
 
@@ -71,7 +71,7 @@ InputStream stream = csv.convert(table);
 
 A couple of directives have a special role when both reading and writing. You can set the number of rows to be parsed or serialised, e.g.:
 
-```
+```java
  csv.rows(100);
 ```
  
@@ -79,13 +79,13 @@ See that as an *horizontal* optimisation on the data, e.g. if you're building a 
 
 You can also optimise *vertically* and limit columns that are parsed or serialised, e.g.:
 
-```
+```java
  csv.columns().add("c1","c2");
 ```
 
 or with the shortcut:
 
-```
+```java
  csv.with("c1","c2");
 ```
 
