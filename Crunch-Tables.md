@@ -15,7 +15,7 @@ as well as `Stream`s thereof:
 table.stream()...;
 ```
 
-There are also usual shortcuts:
+With the usual shortcuts:
 
 ```java
 table.forEach(r -> ...);
@@ -31,25 +31,25 @@ table.parallelStream().forEach(r->..)
 
 ### Transformations
 
-Transforms are a convenience built on stream. If you have a function that maps rows onto rows, you can transform a table into one that of mapped rows, e.g.:
+Transforms are a convenience built on streams. Take any function from rows to rows and use it to transform tables:
 
 
 ```java
 Table transformed = table.with(r->...);
 ```
 
-the table you get back is streamed, its rows will exist precisely when you need them to. It's otherwise a perfectly normal table and that you can materialise, iterate, stream, and further transform at your heart's content.
+you get back a streamed table, its rows will be there when you need to process them and not before or after. It's a perfectly normal table otherwise, which you can materialise, iterate, stream, and further transform at your heart's content.
 
-For example, here's how you can drop columns off a table you don't care to keep intact (e.g. a table taken from CSV data).
+For example, you can drop columns off a table:
 
 ```java 
-Table pruned =  table.with(r->remove("col1","col2",));
+Table pruned =  table.with(r->remove("col1","col2",...));
 ```
 
-and here is how you can slice a table:
+or take a slice of it:
 
 ```java
-Table slice = table.with(r->extract("col1","col2"));
+Table slice = table.with(r->extract("col1","col2",...));
 ```
 
 or copy it:
@@ -58,17 +58,19 @@ or copy it:
 Table clone = table.with(Row:new);
 ```
 
-Copying is common enough to deserve dedicated support on all tables:
+Copying is common enough that all tables can do it:
 
 ```java
 Table clone = table.copy();
 ```
 
+That's for the rows, how about columns? Transforms make a shallow copy: original and transform have different sets of shared columns.
+
 ### Indexing and Grouping
 
-Table processing tends to follow common patterns, and `tabular` supports some of these as operations.
+Table processing tends to follow common patterns, and `tabular` supports some of these as **operations**.
 
-Take indexing, for example. You have a table and want to index its rows by the value of some of its columns. This then allows you to lookup rows quickly in the context of a broader task.
+Take _indexing_, for example. You have a table and want to lookup their rows by the value of some column (typically in the middle of a larger task).
 
 Star-import `TableOperations` and do:
 
@@ -82,23 +84,25 @@ this iterates over rows and yields keys for each non-null, non-empty value of "i
 Map<String,Row> authors = index(table).using("surname","name");
 ```
 
-If two rows yield the same key, only the last row ends up in the index. If this is not what you're after, do not index the table, group its rows instead:
+If two rows yield the same key, only the last row ends up in the index. If this is not what you're after, do not index the table, _group_ its rows instead:
 
 ```java
 Map<String,List<Row>> authors = group(table).by("surname","name");
 ```
-Finally, if you don't need to lookup rows but want to know there are some with certain values in certain columns, build an "existence" index:
+Maybe you don't need to lookup rows, only know if there are some with certain values in certain columns. Then build an "existence" index:
 
 ```java
 Map<String,Void> codes = indexist(table).using("code");
 ```
 
-this makes sense for [streamed tables](Materialised-or-Streamed%3F), as it avoids accumulating their rows in memory.
+this makes sense for [streamed tables](Materialised-or-Streamed%3F), as it doesn't accumulate rows in memory for nothing.
 
 
 ### Joins
 
-Indexing and grouping are straightforward, joining is just a little bit more involved. You have two tables `t1` and `t2` and want to concatenate the rows of the first with those of the second which have the same values in one more given columns. For example, you want to chain a row of `t1` with a row of `t2` because they have the same value in, say, a column "code". 
+Indexing and grouping are straightforward, _joining_ is just a little bit more involved.
+
+You have two tables `t1` and `t2` and want to concatenate the rows of the first with those of the second which have the same values in some column. For example, you want to chain a row of `t1` with a row of `t2` because they have the same value in, say, a column "code". 
 
 Here we go:
 
@@ -106,12 +110,14 @@ Here we go:
 join(t1).with(t2).basedOn(match("code"));
 ``` 
 
-You have now mutated `t1` as intended. Note that:
+This does what you expect, including adding `t2`'s columns to `t1` (except "code").
 
-* joins materialise tables, if they weren't before.
-* joins are destructive, if a join fails en-route, all the previous changes will not roll back. This is intentional, and it wastes memory in the positive case and everytime this 'transactional' behaviour is not required. If integrity is important to your case, copy the table before the join. 
+Note that:
 
-Matching columns do not need to have the same name (as most often they won't):
+* joins materialise tables if they weren't before.
+* joins are destructive, if a join fails en-route, all the changes up to that point will not roll back. This is intentional, it avoids the overhead of conservative assumptions. If integrity is important to your case, copy the table before the join. 
+
+Matching columns do not need to have the same name (and most often they won't):
 
 ```java
 join(t1).with(t2).basedOn(match("code","zcode"));
@@ -123,7 +129,9 @@ and there can be more than one matching column:
 join(t1).with(t2).basedOn(match("code","zcode"),match("other","rest"));
 ```
 
-Finally, you can specify how to process two matching rows when the default logic of chaining them up is not quite what you want:
+Again, here "zcode" and "rest" are not added to `t1`.
+
+You can also say what to do with matching rows if the default logic of chaining them up is not quite what you want:
 
 ```java
 join(t1).with(t2).using((r1,r2)->...).basedOn(...);
@@ -139,7 +147,7 @@ here we add a column "newflag" with a boolean value that depends on the existenc
 
 There's one important gotcha here:
 
-**note**: if you take control on how to process matching rows, then you're responsible for handling columns. 
+**note**: if you take control on matching rows, then you're responsible for column too. 
 
 `tabular` can no longer assume that `t1` should have all the columns of `t2` because it does not know what you plan to do to rows. For example, here you just want to add a "new flag" column, and that's up to you, e.g.:
 
