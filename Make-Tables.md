@@ -3,7 +3,7 @@ Let's build some tables in Java, say as fixtures for tests.
 
 First, star-import all the statics in `Tables`:
 
-```
+```java
 import static api.tabular.Tables.*;
 ``` 
 
@@ -11,7 +11,7 @@ import static api.tabular.Tables.*;
 
 The fastest way to a table is this:
 
-```
+```java
 Table t = table($("c1","c2"), 
                 $("v1","v2"), 
                 $("v3","v4"), ... ); 
@@ -21,7 +21,7 @@ and that's a `2xN` table. `$` makes arrays, the first one is of columns, the oth
 
 For readability, you may like it more explicit:
 
-```
+```java
 t = cols("c1","c2")
          .row("1","2")
          .row("3","4")
@@ -31,7 +31,7 @@ t = cols("c1","c2")
 
 or anything in between, adjust to desired strength:
 
-```
+```java
 t = table().with($("c1","c2"),
                  $("1","2")
                  $("3","4")
