@@ -1,5 +1,5 @@
 
-In procedural terms, processing tables is unavoidably about looping over rows and doing something with the data based on knowledge of the columns.
+Procedurally speaking, processing tables is unavoidably about iterating over rows and crunch their values based on some knowledge of the columns.
 
 ### Iterating and streaming
 
