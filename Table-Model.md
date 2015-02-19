@@ -85,41 +85,48 @@ Rows are only a tiny bit more glamorous that columns, sadly. They essentially wr
 
 Like properties, all of the above works in bulk, with both varargs and `Iterable` parameters so that you don't get to adapt jets in the middle of your code. And like properties again, you can chain where it makes sense:
 
-```
+```java
  if (row.has("c1","c2"))
    row.set("c3","v3").remove("c4","c5");
 ```
 
 Additionally, you can merge in other `Row`s:
 
-```
+```java
 row.merge(row2,row3,...);
 ```
 
 or extract "sub-rows" of given columns:
 
-```
+```java
 Row sub = row.extract("c2","c3");
 ``` 
 
 You can iterate over rows:
 
-```
+```java
 for (String val : row) ...
 ```
 
 or stream their values:
 
-```
+```java
 r.stream()....
 ```
 
 again, with shortcuts:
 
-```
+```java
 r.forEach(v -> ...);
 ```
 
 all of above with usual overloads. 
+
+
+Finally, you con iterate directly over `(col,value)` pairs:
+
+```java
+r.forEach((c,v) -> ...);
+```
 
 That's it!
