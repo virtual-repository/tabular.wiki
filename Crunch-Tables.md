@@ -87,6 +87,14 @@ If two rows yield the same key, only the last row ends up in the index. If this 
 ```java
 Map<String,List<Row>> authors = group(table).by("surname","name");
 ```
+Finally, if you don't need to lookup rows but want to know there are some with certain values in certain columns, build an "existence" index:
+
+```java
+Map<String,Void> codes = indexist(table).using("code");
+```
+
+this makes sense for [streamed tables](Materialised-or-Streamed%3F), as it avoids accumulating their rows in memory.
+
 
 ### Joins
 
