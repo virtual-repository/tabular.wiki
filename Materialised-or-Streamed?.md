@@ -5,18 +5,17 @@ When you [parse tables](Parse-and-Serialise-Tables) from CSV data, nothing is in
 
 You can check for the type of a table:
 
-```
+```java
 if (table.materialised()) ...
 ```
 
 and you can force materialisation:
 
-```
+```java
 MaterialisedTable mt = table.materialise();
 ```
 
 If the table is streamed, it is consumed and the rows are accumulated in another table. If the table is already materialised, you simply get it back at no extra cost (there's no copy).
 
 In both cases, you get back an extended interface, `MaterialisedTable`, which gives a row count and many ways to add and remove rows. After all, mutability makes sense only for materialised tables.
-
 
