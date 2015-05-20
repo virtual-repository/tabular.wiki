@@ -84,11 +84,20 @@ this iterates over rows and yields keys for each non-null, non-empty value of "i
 Map<String,Row> authors = index(table).using("surname","name");
 ```
 
-If two rows yield the same key, only the last row ends up in the index. If this is not what you're after, do not index the table, _group_ its rows instead:
+You can also index a particular column instead of the whole row: 
+
+```java
+Map<String,String> authors = index(table).for("name").using("surname");
+```
+
+now you get back a map that associates names to surnames, not rows. 
+
+What if two rows yield the same key? Then only the last row ends up in the index. If this is not what you're after, do not index the table, _group_ its rows instead:
 
 ```java
 Map<String,List<Row>> authors = group(table).by("surname","name");
 ```
+
 Maybe you don't need to lookup rows, only know if there are some with certain values in certain columns. Then build an "existence" index:
 
 ```java
